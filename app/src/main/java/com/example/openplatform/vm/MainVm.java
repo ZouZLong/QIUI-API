@@ -3,9 +3,11 @@ package com.example.openplatform.vm;
 import android.content.Context;
 
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.openplatform.api.OkHttpUtils;
+import com.example.openplatform.R;
 import com.example.openplatform.api.callback.StringCallback;
 import com.example.openplatform.bean.AddDeviceInfoBean;
 import com.example.openplatform.bean.DecryBluetoothCommandBean;
@@ -25,6 +27,62 @@ import okhttp3.MediaType;
 import okhttp3.Request;
 
 public class MainVm extends ViewModel {
+
+    public static class SiliBrationCageResult {
+        public final JSONObject data;
+        public final String error;
+
+        private SiliBrationCageResult(JSONObject data, String error) {
+            this.data = data;
+            this.error = error;
+        }
+    }
+
+    public LiveData<SiliBrationCageResult> requestSiliBrationCage(
+            Context context, String url, JSONObject data, String apiToken) {
+        MutableLiveData<SiliBrationCageResult> result = new MutableLiveData<>();
+        String requestFailed = context.getString(R.string.sili_request_failed);
+        String invalidResponse = context.getString(R.string.sili_invalid_response);
+        try {
+            String content = EncryptUtil.encrypt(data.toString());
+            OkHttpUtils.postString().url(url)
+                    .addHeader("Environment", "TEST").addHeader("Authorization", apiToken)
+                    .content(content).mediaType(MediaType.parse("application/json; charset=utf-8"))
+                    .tag(context).build().execute(new StringCallback() {
+                        @Override
+                        public void onError(Call call, Exception e, int id) {
+                            LogUtil.loge("硅胶震动锁:" + e);
+                            result.setValue(new SiliBrationCageResult(null, requestFailed));
+                        }
+
+                        @Override
+                        public void onResponse(String response, int id) {
+                            LogUtil.loge("硅胶震动锁:" + response);
+                            SiliBrationCageResult parsed;
+                            try {
+                                JSONObject body = new JSONObject(EncryptUtil.decrypt(response));
+                                if (body.getInt("code") == 200) {
+                                    parsed = new SiliBrationCageResult(body, null);
+                                } else {
+                                    String message = body.optString("message").trim();
+                                    parsed = new SiliBrationCageResult(null,
+                                            message.isEmpty() ? requestFailed : message);
+                                }
+                            } catch (Exception e) {
+                                parsed = new SiliBrationCageResult(null, invalidResponse);
+                            }
+                            result.setValue(parsed);
+                        }
+                    });
+        } catch (Exception e) {
+            result.setValue(new SiliBrationCageResult(null, requestFailed));
+        }
+        return result;
+    }
+
+    public void cancelSiliBrationCageRequests(Context context) {
+        OkHttpUtils.getInstance().cancelTag(context);
+    }
 
 
     private MutableLiveData<GetPlatformApiTokenBean> mutableLiveData01;

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <import type="com.example.openplatform.activity.equipment.SiliBrationCageActivity.MyOnclick" />
+
+        <variable
+            name="onclick"
+            type="MyOnclick" />
+
+    </data>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/sili_title"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite" />
+
+            <Button
+                android:id="@+id/connection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.changeConnection()}"
+                android:text="@string/sili_connect" />
+
+            <Button
+                android:id="@+id/query"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.queryState()}"
+                android:text="@string/sili_query" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/vibrationMode"
+                android:text="@string/sili_mode" />
+
+            <Spinner
+                android:id="@+id/vibrationMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp" />
+
+            <Button
+                android:id="@+id/vibrate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.vibration()}"
+                android:text="@string/sili_vibration" />
+
+            <Button
+                android:id="@+id/stop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.stop()}"
+                android:text="@string/sili_stop" />
+
+            <CheckBox
+                android:id="@+id/continueOffline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sili_continue_offline" />
+
+            <Button
+                android:id="@+id/offline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.offlineMode()}"
+                android:text="@string/sili_offline" />
+
+            <EditText
+                android:id="@+id/timingSeconds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/sili_delay_seconds"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/vibrationSeconds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/sili_duration_seconds"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/timed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.timedVibration()}"
+                android:text="@string/sili_timed" />
+
+            <Button
+                android:id="@+id/cancelTimed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> onclick.cancelTimedVibration()}"
+                android:text="@string/sili_cancel" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</layout>

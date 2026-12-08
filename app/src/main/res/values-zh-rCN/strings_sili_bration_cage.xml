@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sili_title">硅胶震动锁</string>
+    <string name="sili_token">读取设备 Token</string>
+    <string name="sili_query">查询设备状态</string>
+    <string name="sili_mode">震动模式（01～10）</string>
+    <string name="sili_vibration">设置震动模式</string>
+    <string name="sili_stop">停止震动</string>
+    <string name="sili_offline">设置离线模式</string>
+    <string name="sili_continue_offline">蓝牙断开后继续震动</string>
+    <string name="sili_delay_seconds">定时（秒）</string>
+    <string name="sili_duration_seconds">震动持续时间（秒）</string>
+    <string name="sili_timed">设置定时震动</string>
+    <string name="sili_cancel">取消定时震动</string>
+    <string name="sili_connect">连接蓝牙</string>
+    <string name="sili_disconnect">断开蓝牙</string>
+    <string name="sili_connecting">正在连接设备…</string>
+    <string name="sili_disconnected">蓝牙已断开</string>
+    <string name="sili_missing_info">缺少设备地址、序列号或平台 Token</string>
+    <string name="sili_timeout">等待设备响应超时，请重新连接</string>
+    <string name="sili_connection_failed">蓝牙连接失败</string>
+    <string name="sili_notify_failed">蓝牙通知订阅失败</string>
+    <string name="sili_invalid_seconds">请输入非负整数秒数</string>
+    <string name="sili_pending">正在%1$s…</string>
+    <string name="sili_write_failed">蓝牙命令写入失败</string>
+    <string name="sili_device_rejected">设备拒绝执行：%1$s</string>
+    <string name="sili_success">%1$s成功，电量：%2$d</string>
+    <string name="sili_request_failed">平台请求失败</string>
+    <string name="sili_invalid_response">平台响应格式错误</string>
+</resources>

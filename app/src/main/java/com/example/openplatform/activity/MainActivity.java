@@ -23,6 +23,7 @@ import com.example.openplatform.activity.equipment.GenMetalActivity;
 import com.example.openplatform.activity.equipment.KeyPodActivity01;
 import com.example.openplatform.activity.equipment.KeyPodMetalActivity;
 import com.example.openplatform.activity.equipment.ShockGenMetalActivity;
+import com.example.openplatform.activity.equipment.SiliBrationCageActivity;
 import com.example.openplatform.databinding.ActivityMainBinding;
 import com.example.openplatform.fragment.SearchDeviceDialogFG;
 import com.example.openplatform.mqtt.MqttKtManager;
@@ -139,6 +140,9 @@ public class MainActivity extends BaseActivity {
                             break;
                         case 20://金属钥匙盒
                             intent = new Intent(MainActivity.this, KeyPodMetalActivity.class);
+                            break;
+                        case SiliBrationCageActivity.TYPE_ID://硅胶震动锁
+                            intent = new Intent(MainActivity.this, SiliBrationCageActivity.class);
                             break;
 
                     }

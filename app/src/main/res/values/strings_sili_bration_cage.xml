@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sili_title">SiliBration Cage</string>
+    <string name="sili_token">Read device Token</string>
+    <string name="sili_query">Query device status</string>
+    <string name="sili_mode">Vibration mode (01–10)</string>
+    <string name="sili_vibration">Set vibration mode</string>
+    <string name="sili_stop">Stop vibration</string>
+    <string name="sili_offline">Apply offline mode</string>
+    <string name="sili_continue_offline">Continue vibrating after Bluetooth disconnects</string>
+    <string name="sili_delay_seconds">Delay (seconds)</string>
+    <string name="sili_duration_seconds">Vibration duration (seconds)</string>
+    <string name="sili_timed">Set timed vibration</string>
+    <string name="sili_cancel">Cancel timed vibration</string>
+    <string name="sili_connect">Connect</string>
+    <string name="sili_disconnect">Disconnect</string>
+    <string name="sili_connecting">Connecting to device…</string>
+    <string name="sili_disconnected">Bluetooth disconnected</string>
+    <string name="sili_missing_info">Missing device address, serial number, or platform Token</string>
+    <string name="sili_timeout">Device response timed out. Reconnect to try again.</string>
+    <string name="sili_connection_failed">Bluetooth connection failed</string>
+    <string name="sili_notify_failed">Could not subscribe to device notifications</string>
+    <string name="sili_invalid_seconds">Enter a non-negative whole number of seconds</string>
+    <string name="sili_pending">%1$s…</string>
+    <string name="sili_write_failed">Bluetooth write failed</string>
+    <string name="sili_device_rejected">Device rejected: %1$s</string>
+    <string name="sili_success">%1$s succeeded. Battery: %2$d</string>
+    <string name="sili_request_failed">Platform request failed</string>
+    <string name="sili_invalid_response">Invalid platform response</string>
+</resources>
